@@ -110,15 +110,17 @@ function say(key, text, cb) {
   else speak(text, cb);
 }
 /* ---------- recorder ---------- */
-let rec = null, stream = null, timer = null;
+let rec = null, stream = null, timer = null, micStream = null;
+/* The microphone stays on while a set or topic is open, so the browser asks only once; it is switched off when you leave it. */
+function releaseMic() { if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; } }
 async function startRec(onStop) {
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  try { if (!micStream || !micStream.getAudioTracks().some(t => t.readyState === "live")) micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); stream = micStream; }
   catch (e) { show("The microphone is blocked. Click the lock or microphone icon next to the web address, allow the microphone, then try again.", "warn"); return false; }
   const chunks = []; let opts = { audioBitsPerSecond: 32000 };
   try { rec = new MediaRecorder(stream, opts); } catch (e) { rec = new MediaRecorder(stream); }
   rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
   meter(stream);
-  rec.onstop = () => { stopMeter(); stream.getTracks().forEach(t => t.stop()); const blob = new Blob(chunks, { type: (chunks[0] && chunks[0].type) || rec.mimeType || "audio/webm" });
+  rec.onstop = () => { stopMeter(); const blob = new Blob(chunks, { type: (chunks[0] && chunks[0].type) || rec.mimeType || "audio/webm" });
     if (blob.size < 1500) { show("Nothing was recorded. Check that the right microphone is switched on, then try again.", "warn"); return; } const fr = new FileReader(); fr.onload = () => onStop({ blob, url: fr.result, data: fr.result }); fr.readAsDataURL(blob); };
   rec.start(); return true;
 }
@@ -132,7 +134,7 @@ function meter(st) {
 }
 function stopMeter() { cancelAnimationFrame(mraf); if (mctx) { mctx.close().catch(() => {}); mctx = null; } const el = document.getElementById("level"); if (el) el.hidden = true; }
 function stopRec() { if (rec && rec.state !== "inactive") rec.stop(); }
-function halt() { clearInterval(timer); timer = null; stopSound(); stopMeter(); if (rec && rec.state !== "inactive") { rec.onstop = () => stream.getTracks().forEach(t => t.stop()); rec.stop(); } }
+function halt() { clearInterval(timer); timer = null; stopSound(); stopMeter(); if (rec && rec.state !== "inactive") { rec.onstop = null; rec.stop(); } }
 function show(t, c) { const el = document.getElementById("msg"); if (el) { el.textContent = t; el.className = "msg " + (c || ""); } }
 const playUrl = u => { stopSound(); player = new Audio(u); player.play().catch(() => {}); };
 function ring(frac, label, col) { const r = 54, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 124 124" role="img" aria-label="${label}"><circle cx="62" cy="62" r="${r}" fill="none" stroke="#eef3ff" stroke-width="12"/><circle cx="62" cy="62" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - frac)}" transform="rotate(-90 62 62)"/><text x="62" y="71" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="27" fill="#14213d">${label}</text></svg>`; }
@@ -264,7 +266,7 @@ function wireSend(title, items) {
 
 /* ---------- routing ---------- */
 function route() {
-  halt();
+  halt(); releaseMic();
   const h = decodeURIComponent(location.hash.slice(1));
   let m;
   if ((m = /^react-((a1|a2|b1|b2)-\d+)$/i.exec(h))) { lv = m[2].toUpperCase(); md = "react"; const s = (S.react[lv] || []).find(x => x.id === m[1]); marks(); return s ? react(s) : list(); }
