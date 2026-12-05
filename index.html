@@ -121,15 +121,17 @@ async function startRec(onStop) {
   rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
   meter(stream);
   rec.onstop = () => { stopMeter(); const blob = new Blob(chunks, { type: (chunks[0] && chunks[0].type) || rec.mimeType || "audio/webm" });
-    if (blob.size < 1500) { show("Nothing was recorded. Check that the right microphone is switched on, then try again.", "warn"); return; } const fr = new FileReader(); fr.onload = () => onStop({ blob, url: fr.result, data: fr.result }); fr.readAsDataURL(blob); };
+    if (blob.size < 1500) { show("Nothing was recorded. Check that the right microphone is switched on, then try again.", "warn"); return; }
+    const silent = peak >= 0 && peak < 3; const fr = new FileReader(); fr.onload = () => { onStop({ blob, url: fr.result, data: fr.result }); if (silent) show("The microphone heard only silence. Check that it isn't muted (a key with a crossed microphone, or Windows Settings → Privacy → Microphone) and that Chrome uses the right one (click the microphone icon next to the address).", "warn"); }; fr.readAsDataURL(blob); };
   rec.start(); return true;
 }
-let mctx = null, mraf = 0;
+let mctx = null, mraf = 0, peak = -1;
 function meter(st) {
+  peak = -1;
   const el = document.getElementById("level"); if (!el) return;
   try { mctx = new (window.AudioContext || window.webkitAudioContext)(); const an = mctx.createAnalyser(); an.fftSize = 512; mctx.createMediaStreamSource(st).connect(an); const d = new Uint8Array(an.fftSize);
     el.hidden = false; const bar = el.firstElementChild;
-    const tick = () => { an.getByteTimeDomainData(d); let m = 0; for (const v of d) m = Math.max(m, Math.abs(v - 128)); bar.style.width = Math.min(100, m / 64 * 100) + "%"; mraf = requestAnimationFrame(tick); }; tick();
+    peak = 0; const tick = () => { an.getByteTimeDomainData(d); let m = 0; for (const v of d) m = Math.max(m, Math.abs(v - 128)); peak = Math.max(peak, m); bar.style.width = Math.min(100, m / 64 * 100) + "%"; mraf = requestAnimationFrame(tick); }; tick();
   } catch (e) {}
 }
 function stopMeter() { cancelAnimationFrame(mraf); if (mctx) { mctx.close().catch(() => {}); mctx = null; } const el = document.getElementById("level"); if (el) el.hidden = true; }
