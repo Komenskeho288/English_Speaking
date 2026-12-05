@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Speaking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* English Speaking: React (answer spoken prompts), Describe (pictures), Talk (timed topics).
+   Bright blue band, sun yellow, teal and coral cards; Fredoka headings, Nunito text. */
+:root{color-scheme:light;--bg:#fff;--ink:#14213d;--blue:#1f6bff;--sun:#ffd23f;--coral:#ff4f6d;--teal:#00b8a9;--soft:#eef3ff;--mut:#4b5675;--line:#dfe6f5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+a{color:var(--blue)}
+.top{background:var(--blue);color:#fff;padding:20px max(5vw,16px) 64px}
+.top-in{max-width:1000px;margin:0 auto}
+.top h1{font-size:clamp(30px,5vw,46px)}
+.top p{margin:6px 0 14px;max-width:62ch;opacity:.95}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{border:0;border-radius:999px;padding:10px 18px;font:700 16px Nunito,sans-serif;cursor:pointer;min-height:44px;background:rgba(255,255,255,.18);color:#fff}
+.pill[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.acc{margin-left:auto}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.mode{border:0;border-radius:18px;padding:14px 16px;text-align:left;cursor:pointer;color:var(--ink);font:600 15px Nunito,sans-serif;min-height:44px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.mode b{display:block;font:600 22px Fredoka,sans-serif}
+.mode[data-m=react]{background:var(--sun)}.mode[data-m=describe]{background:#7ff0e4}.mode[data-m=talk]{background:#ffb3c0}
+.mode[aria-pressed=true]{outline:4px solid #fff;transform:translateY(-2px)}
+main{max-width:1000px;margin:-44px auto 30px;padding:0 max(4vw,12px)}
+.card{background:#fff;border-radius:24px;padding:clamp(18px,4vw,32px);box-shadow:0 10px 30px rgba(20,33,61,.15)}
+.tag{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.item{display:block;border:2px solid var(--line);border-radius:18px;padding:14px;text-decoration:none;color:var(--ink);background:#fff}
+.item:hover,.item:focus-visible{border-color:var(--blue)}
+.item b{display:block;font:600 19px Fredoka,sans-serif;margin:4px 0 2px}
+.item small{color:var(--mut)}
+.item img{width:100%;border-radius:12px;display:block;margin-bottom:8px;aspect-ratio:8/5;object-fit:cover}
+.done{color:#0a8f5a;font-weight:700}
+.prompt{font:600 clamp(22px,3.6vw,30px)/1.25 Fredoka,sans-serif;margin:8px 0 6px}
+.ctx{font-weight:700;color:var(--mut);margin-top:10px}
+.hidden{filter:blur(8px);user-select:none}
+.btn{border:0;border-radius:14px;padding:12px 18px;font:700 16px Nunito,sans-serif;cursor:pointer;min-height:44px;background:var(--soft);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.btn.main{background:var(--blue);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.pill:focus-visible,.mode:focus-visible,.mic:focus-visible,.item:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin:20px 0}
+.mic{width:124px;height:124px;border-radius:50%;border:0;background:var(--coral);color:#fff;font:700 17px Fredoka,sans-serif;cursor:pointer;box-shadow:0 6px 0 #c22a47;padding:8px}
+.mic.rec{animation:pulse 1.2s infinite}.mic.think{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #c9a227}
+@keyframes pulse{50%{box-shadow:0 6px 0 #c22a47,0 0 0 14px rgba(255,79,109,.25)}}
+@media(prefers-reduced-motion:reduce){.mic.rec{animation:none}}
+.ring{width:124px;height:124px}
+.msg{min-height:1.5em;font-weight:700}.good{color:#0a8f5a}.warn{color:#c22a47}
+.model{background:var(--soft);border-radius:16px;padding:10px 14px;margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mut)}
+.safe{background:#fff3c4;color:#5a4300;border-radius:14px;padding:10px 14px;font-weight:700;margin:12px 0}
+.pics{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0}
+.pics img{width:100%;border-radius:16px;display:block;border:3px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+ul.help{margin:6px 0;padding-left:20px}
+.starts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.starts span{background:#e6fbf8;border-radius:10px;padding:4px 10px;font-weight:600}
+.recs{list-style:none;padding:0;margin:10px 0}.recs li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+form.send{background:var(--soft);border-radius:18px;padding:16px;margin-top:18px}
+form.send label{display:flex;flex-direction:column;font-weight:700;font-size:14px;gap:4px;flex:1 1 180px}
+form.send input{font:16px Nunito,sans-serif;padding:10px;border-radius:10px;border:2px solid var(--line);min-height:44px}
+form.send input.locked{background:#e9ecf3}
+.fields{display:flex;flex-wrap:wrap;gap:10px}
+.back{margin-bottom:10px}
+footer{max-width:1000px;margin:0 auto 30px;padding:0 max(4vw,12px);font-size:14px;color:var(--mut)}
+@media(max-width:700px){.modes{grid-template-columns:1fr}.mode{padding:10px 14px}.mode b{font-size:19px}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.stage{grid-template-columns:1fr;justify-items:center;text-align:center}.stage .row{justify-content:center}.acc{margin-left:0}}
+</style></head><body>
+<header class="top"><div class="top-in">
+<h1>English Speaking</h1>
+<p>Listen, think, record, listen back and try again. Then send your best recordings to your teacher.</p>
+<div class="row"><span id="levels" class="row"></span><span class="row acc" id="accs"><button class="pill" data-acc="uk">British</button><button class="pill" data-acc="us">American</button></span></div>
+<div class="modes" id="modes">
+<button class="mode" data-m="react"><b>React</b>Answer what you hear</button>
+<button class="mode" data-m="describe"><b>Describe</b>Talk about a picture</button>
+<button class="mode" data-m="talk"><b>Talk</b>Speak about a topic</button>
+</div></div></header>
+<main><div class="card" id="app"></div></main>
+<footer><p>Your recordings stay on this device until you send them. Nothing is saved on this website. Voices: Kokoro text-to-speech. Pictures drawn for this site.</p></footer>
+<script src="teachers.js"></script>
+<script src="prompts.js"></script>
+<script>
+{
+const S = window.SPEAKING, LEVELS = ["A1", "A2", "B1", "B2"], app = document.getElementById("app");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pref = (k, d) => { try { return localStorage.getItem("rd-" + k) || d; } catch (e) { return d; } };
+const setPref = (k, v) => { try { localStorage.setItem("rd-" + k, v); } catch (e) {} };
+(() => { const m = /[?&]teacher=([^&#]+)/i.exec(location.search); if (m) { setPref("teacher", decodeURIComponent(m[1]).toUpperCase()); setPref("teacherLink", "1"); } })();
+const TEACHERS = (window.TEACHERS || []).filter(t => t && t.code && /^https:\/\/script\.google\.com\//.test(t.sendTo || ""));
+const findTeacher = c => TEACHERS.find(t => t.code.toUpperCase() === String(c || "").trim().toUpperCase());
+let lv = pref("sp-level", "A1"), md = pref("sp-mode", "react"), acc = pref("sp-acc", "uk");
+if (!LEVELS.includes(lv)) lv = "A1"; if (!["react", "describe", "talk"].includes(md)) md = "react";
+let MAN = {}; fetch("audio/manifest.json").then(r => r.ok ? r.json() : {}).then(j => MAN = j).catch(() => {});
+const done = () => { try { return JSON.parse(localStorage.getItem("sp-done")) || {}; } catch (e) { return {}; } };
+const markDone = id => { const d = done(); d[id] = 1; try { localStorage.setItem("sp-done", JSON.stringify(d)); } catch (e) {} };
+
+/* ---------- sound ---------- */
+let player = null;
+function stopSound() { try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.onended = null; player.pause(); player = null; } }
+function speak(text, cb) {
+  try { const u = new SpeechSynthesisUtterance(String(text).replace(/\.\.\./g, ",")); u.lang = acc === "us" ? "en-US" : "en-GB"; u.rate = lv === "A1" ? .85 : .95; let fired = false; const end = () => { if (!fired) { fired = true; cb && cb(); } }; u.onend = end; u.onerror = end; speechSynthesis.speak(u); }
+  catch (e) { cb && cb(); }
+}
+function say(key, text, cb) {
+  stopSound();
+  if (MAN[key] === text) { player = new Audio(`audio/${acc}/${key}.mp3`); player.onended = () => { player = null; cb && cb(); }; player.play().catch(() => { player = null; speak(text, cb); }); }
+  else speak(text, cb);
+}
+/* ---------- recorder ---------- */
+let rec = null, stream = null, timer = null;
+async function startRec(onStop) {
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch (e) { show("The microphone is blocked. Click the lock or microphone icon next to the web address, allow the microphone, then try again.", "warn"); return false; }
+  const chunks = []; let opts = { audioBitsPerSecond: 32000 };
+  try { rec = new MediaRecorder(stream, opts); } catch (e) { rec = new MediaRecorder(stream); }
+  rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
+  rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" }); const fr = new FileReader(); fr.onload = () => onStop({ blob, url: URL.createObjectURL(blob), data: fr.result }); fr.readAsDataURL(blob); };
+  rec.start(); return true;
+}
+function stopRec() { if (rec && rec.state !== "inactive") rec.stop(); }
+function halt() { clearInterval(timer); timer = null; stopSound(); if (rec && rec.state !== "inactive") { rec.onstop = () => stream.getTracks().forEach(t => t.stop()); rec.stop(); } }
+function show(t, c) { const el = document.getElementById("msg"); if (el) { el.textContent = t; el.className = "msg " + (c || ""); } }
+const playUrl = u => { stopSound(); player = new Audio(u); player.play().catch(() => {}); };
+function ring(frac, label, col) { const r = 54, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 124 124" role="img" aria-label="${label}"><circle cx="62" cy="62" r="${r}" fill="none" stroke="#eef3ff" stroke-width="12"/><circle cx="62" cy="62" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - frac)}" transform="rotate(-90 62 62)"/><text x="62" y="71" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="27" fill="#14213d">${label}</text></svg>`; }
+
+/* ---------- header ---------- */
+document.getElementById("levels").innerHTML = LEVELS.map(l => `<button class="pill" data-l="${l}">${l}</button>`).join("");
+function marks() {
+  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lv));
+  document.querySelectorAll(".mode").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === md));
+  document.querySelectorAll("[data-acc]").forEach(b => b.setAttribute("aria-pressed", b.dataset.acc === acc));
+}
+const go = h => { if (location.hash === h) route(); else location.hash = h; };
+document.getElementById("levels").onclick = e => { const b = e.target.closest("[data-l]"); if (b) { lv = b.dataset.l; setPref("sp-level", lv); go("#" + md); } };
+document.getElementById("modes").onclick = e => { const b = e.target.closest(".mode"); if (b) { md = b.dataset.m; setPref("sp-mode", md); go("#" + md); } };
+document.getElementById("accs").onclick = e => { const b = e.target.closest("[data-acc]"); if (b) { acc = b.dataset.acc; setPref("sp-acc", acc); marks(); } };
+
+/* ---------- lists ---------- */
+const TYPE = { finish: "Finish the sentence", question: "What is the question?", react: "React", choose: "Choose and explain", role: "Role-play" };
+const picUrl = p => `pictures/${p}.svg`;
+function list() {
+  const d = done(); let h = "";
+  if (md === "react") h = `<h2>React: ${lv}</h2><p>Listen to each prompt. You get ${S.think} seconds to think, then the recording starts. Answer in English!</p><div class="grid">` +
+    S.react[lv].map(s => `<a class="item" href="#react-${s.id}"><span class="tag">${esc(s.grammar)}</span><b>${esc(s.title)}</b><small>${s.prompts.length} prompts</small>${d["react-" + s.id] ? ' <span class="done">✓ done</span>' : ""}</a>`).join("") + "</div>";
+  else if (md === "describe") h = `<h2>Describe: ${lv}</h2><p>Look at the picture, prepare for ${S.times[lv].prep} seconds, then talk for ${S.times[lv].talk} seconds.</p><div class="grid">` +
+    S.describe[lv].map((t, i) => `<a class="item" href="#describe-${lv}-${i}"><img src="${picUrl((t.pics || [t.pic])[0])}" alt="" loading="lazy"><b>${esc(t.title)}</b>${d[`describe-${lv}-${i}`] ? '<span class="done">✓ done</span>' : ""}</a>`).join("") + "</div>";
+  else h = `<h2>Talk: ${lv}</h2><p>Choose a topic, prepare for ${S.times[lv].prep} seconds, then talk for ${S.times[lv].talk} seconds.</p><div class="safe">Don't say your surname, address or other private things. You can make things up!</div><p class="note">Your teacher may ask you to prepare a topic at home. Then talk from memory: don't read!</p><div class="grid">` +
+    S.talk[lv].map((t, i) => `<a class="item" href="#talk-${lv}-${i}"><b>${esc(t.topic)}</b><small>${esc(t.help.join(" · "))}</small>${d[`talk-${lv}-${i}`] ? ' <span class="done">✓ done</span>' : ""}</a>`).join("") + "</div>";
+  app.innerHTML = h;
+}
+
+/* ---------- React ---------- */
+function react(set) {
+  const P = set.prompts, recs = []; let i = 0;
+  const draw = () => {
+    halt(); const q = P[i], key = `${set.id}-${i + 1}`; let heard = false;
+    app.innerHTML = `<a class="btn back" href="#react">← All sets</a><div class="row"><span class="tag">${esc(set.title)}</span><span class="tag">${i + 1} of ${P.length}</span></div>
+    <h2 style="margin-top:12px;font-size:24px">${TYPE[q.type] || ""}</h2>${q.ctx ? `<div class="ctx">${esc(q.ctx)}</div>` : ""}
+    <div class="prompt hidden" id="pt">${esc(q.say)}</div>
+    <div class="row"><button class="btn main" id="hear">▶ Play the prompt</button><button class="btn" id="showt">Show the words</button></div>
+    <div class="stage"><button class="mic" id="mic">Record</button><div><div class="msg" id="msg">Press Play. Then you have ${S.think} seconds to think, and the recording starts by itself.</div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="me" ${recs[i] ? "" : "disabled"}>▶ My answer</button><button class="btn" id="mod" ${recs[i] ? "" : "disabled"}>Show model answers</button></div></div></div>
+    <div id="models"></div>
+    <div class="nav"><button class="btn" id="prev" ${i ? "" : "disabled"}>Back</button><button class="btn main" id="next">${i < P.length - 1 ? "Next" : "Finish"}</button></div>`;
+    const pt = document.getElementById("pt"), mb = document.getElementById("mic");
+    const got = r => { recs[i] = r; document.getElementById("me").disabled = false; document.getElementById("mod").disabled = false; mb.className = "mic"; mb.textContent = "Record again"; mb.onclick = think; show("Listen to yourself. Happy with it? If not, record again.", "good"); };
+    const goRec = async () => { clearInterval(timer); mb.onclick = null; if (await startRec(got)) { mb.className = "mic rec"; mb.textContent = "Stop"; show("Recording... press Stop when you finish."); mb.onclick = () => { mb.onclick = null; stopRec(); }; } else { mb.className = "mic"; mb.textContent = "Record"; mb.onclick = think; } };
+    const think = () => { halt(); let left = S.think; mb.className = "mic think"; mb.textContent = "I'm ready"; mb.onclick = goRec; const t = () => show(`Think time: ${left} s. Press "I'm ready" to start sooner.`); t(); timer = setInterval(() => { left--; if (left <= 0) goRec(); else t(); }, 1000); };
+    mb.onclick = think;
+    document.getElementById("hear").onclick = () => { halt(); mb.className = "mic"; mb.textContent = "Record"; mb.onclick = think; show("Listen..."); say(key, q.say, () => { if (!heard) { heard = true; } pt.classList.remove("hidden"); think(); }); };
+    document.getElementById("showt").onclick = () => pt.classList.remove("hidden");
+    document.getElementById("me").onclick = () => recs[i] && playUrl(recs[i].url);
+    document.getElementById("mod").onclick = () => { pt.classList.remove("hidden"); document.getElementById("models").innerHTML = q.models.map((m, k) => `<div class="model"><span><b>Example ${k + 1}:</b> ${esc(m)}</span><button class="btn" data-k="${k}">▶ Listen</button></div>`).join("") + '<p class="note">Your answer can be different. Many answers are good!</p>'; document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => say(`${key}-m${+b.dataset.k + 1}`, q.models[b.dataset.k])); };
+    document.getElementById("prev").onclick = () => { i--; draw(); };
+    document.getElementById("next").onclick = () => { if (i < P.length - 1) { i++; draw(); } else summary(); };
+  };
+  const summary = () => {
+    halt(); markDone("react-" + set.id);
+    const items = P.map((q, k) => ({ label: `${k + 1}. ${q.ctx ? q.ctx + " " : ""}${q.say}`, r: recs[k] }));
+    const n = items.filter(x => x.r).length;
+    app.innerHTML = `<a class="btn back" href="#react">← All sets</a><h2>Well done! ${esc(set.title)}</h2><p>You recorded ${n} of ${P.length} answers. Listen to them again, then send them to your teacher if they asked you to.</p>
+    <ul class="recs">${items.map((x, k) => `<li><span>${esc(x.label)}</span>${x.r ? `<button class="btn" data-p="${k}">▶ Play</button>` : '<span class="note">not recorded</span>'}</li>`).join("")}</ul>
+    <button class="btn" id="again">Do the set again</button>${sendForm()}`;
+    app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => playUrl(items[b.dataset.p].r.url));
+    document.getElementById("again").onclick = () => { i = 0; draw(); };
+    wireSend(`React: ${set.title}`, items.filter(x => x.r));
+  };
+  draw();
+}
+
+/* ---------- Describe and Talk (prepare, then timed recording) ---------- */
+function timed(kind, idx) {
+  const T = (kind === "describe" ? S.describe : S.talk)[lv][idx]; if (!T) return list();
+  const tm = S.times[lv], id = `${kind}-${lv}-${idx}`, title = kind === "describe" ? T.title : T.topic; let last = null;
+  const pics = kind === "describe" ? (T.pics || [T.pic]) : [];
+  app.innerHTML = `<a class="btn back" href="#${kind}">← All ${kind === "describe" ? "pictures" : "topics"}</a>
+  <div class="row"><span class="tag">${lv}</span><span class="tag">Prepare ${tm.prep} s · Talk ${tm.talk} s</span></div>
+  <h2 style="margin:10px 0 4px;font-size:clamp(24px,3.6vw,32px)">${esc(title)}</h2>
+  ${pics.length ? `<div class="pics">${pics.map((p, k) => `<img src="${picUrl(p)}" alt="Picture ${k + 1} to describe">`).join("")}</div>` : ""}
+  <div class="safe">Don't say your surname, address or other private things. You can make things up!</div>
+  <div class="two"><div><h3>Think about</h3><ul class="help">${T.help.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div><h3>Start like this</h3><div class="starts">${T.start.map(x => `<span>${esc(x)}</span>`).join("")}</div></div></div>
+  <div class="stage"><div id="ringbox">${ring(1, tm.prep + "s", "var(--sun)")}</div><div><div class="msg" id="msg">Press Start: ${tm.prep} seconds to prepare, then ${tm.talk} seconds to talk. The recording starts by itself.</div>
+  <div class="row" style="margin-top:8px"><button class="btn main" id="go">Start</button><button class="btn" id="skip" disabled>I'm ready, start talking</button><button class="btn" id="pause" hidden>⏸ Pause</button><button class="btn" id="stop" hidden>Stop</button><button class="btn" id="me" disabled>▶ My talk</button></div></div></div>
+  <div id="sendbox"></div>`;
+  const box = document.getElementById("ringbox"), goB = document.getElementById("go"), skip = document.getElementById("skip"), stopB = document.getElementById("stop");
+  const pauseB = document.getElementById("pause"), canPause = S.pause && S.pause.includes(lv); let paused = false;
+  const countdown = (sec, col, tick, end) => { let left = sec; clearInterval(timer); box.innerHTML = ring(1, left + "s", col); timer = setInterval(() => { if (paused) return; left--; box.innerHTML = ring(Math.max(0, left) / sec, Math.max(0, left) + "s", col); tick && tick(left); if (left <= 0) { clearInterval(timer); end(); } }, 1000); };
+  const got = r => { last = r; markDone(id); stopB.hidden = true; pauseB.hidden = true; paused = false; box.innerHTML = ring(1, tm.prep + "s", "var(--sun)"); goB.disabled = false; goB.textContent = "Try again"; document.getElementById("me").disabled = false; show("Time! Listen to your talk. Not happy? Try again.", "good");
+    document.getElementById("sendbox").innerHTML = sendForm(); wireSend(`${kind === "describe" ? "Describe" : "Talk"}: ${title}`, [{ label: title, r }]); };
+  const talk = async () => { clearInterval(timer); skip.disabled = true;
+    if (!await startRec(got)) { goB.disabled = false; return; }
+    stopB.hidden = false; pauseB.hidden = !canPause || !rec.pause; paused = false; pauseB.textContent = "⏸ Pause"; show("Recording... keep talking!");
+    countdown(tm.talk, "var(--coral)", l => { if (l === 10 && tm.talk > 20) show("10 seconds left. Finish your idea."); }, () => stopRec()); };
+  goB.onclick = () => { halt(); goB.disabled = true; skip.disabled = false; show("Prepare. Look at the questions and the sentence starters."); countdown(tm.prep, "var(--sun)", null, talk); };
+  skip.onclick = talk;
+  stopB.onclick = () => { clearInterval(timer); paused = false; if (rec && rec.state === "paused") rec.resume(); stopRec(); };
+  pauseB.onclick = () => { if (!rec) return; if (!paused) { rec.pause(); paused = true; pauseB.textContent = "▶ Continue"; show("Paused. Think, then press Continue."); } else { rec.resume(); paused = false; pauseB.textContent = "⏸ Pause"; show("Recording... keep talking!"); } };
+  document.getElementById("me").onclick = () => last && playUrl(last.url);
+}
+
+/* ---------- Send to my teacher ---------- */
+function sendForm() {
+  return `<form class="send" id="send" method="post" action="" target="_blank"><h3>Send to my teacher</h3>
+  <div class="fields" style="margin-top:8px"><label>First name and surname<input name="name" id="s-name" required maxlength="60" autocomplete="name"></label>
+  <label>Class<input name="cls" id="s-cls" required maxlength="20" placeholder="e.g. 6.A"></label>
+  <label>Teacher code<input name="code" id="s-code" required maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="from your teacher"></label></div>
+  <p class="note" id="s-who" aria-live="polite"></p><div id="s-hidden"></div>
+  <div class="row"><button class="btn main" type="submit" id="s-btn">Send my recordings</button><span class="note" id="s-msg" aria-live="polite"></span></div>
+  <p class="note">A new tab opens to confirm that it has arrived. You need to be signed in with your <b>school Google account</b>. If Google asks you to sign in, do it, then come back here and press Send again. Your recordings stay here until you close this page.</p></form>`;
+}
+function wireSend(title, items) {
+  const f = document.getElementById("send"); if (!f) return;
+  const nm = f.querySelector("#s-name"), cl = f.querySelector("#s-cls"), cd = f.querySelector("#s-code"), btn = f.querySelector("#s-btn");
+  nm.value = pref("sp-name", ""); cl.value = pref("class", ""); cd.value = pref("teacher", "");
+  if (pref("teacherLink", "") && findTeacher(cd.value)) { cd.readOnly = true; cd.classList.add("locked"); }
+  const who = () => { const t = findTeacher(cd.value); f.action = t ? t.sendTo : "";
+    f.querySelector("#s-who").textContent = t ? `This goes to ${t.name}.` : (cd.value.trim() ? "This teacher code doesn't exist. Check it with your teacher." : "Your teacher gives you a code, so your recordings go only to them.");
+    btn.disabled = !t || !items.length; return t; };
+  cd.oninput = who; who();
+  f.onsubmit = e => {
+    const t = who(); if (!t || !items.length) { e.preventDefault(); return; }
+    setPref("sp-name", nm.value.trim()); setPref("class", cl.value.trim()); setPref("teacher", t.code.toUpperCase());
+    const hid = [["site", "speaking"], ["kind", "speaking"], ["title", title], ["level", lv], ["n", items.length]];
+    items.forEach((x, k) => { const m = /^data:([^;]+);base64,(.*)$/.exec(x.r.data) || []; hid.push([`q${k + 1}`, x.label], [`t${k + 1}`, m[1] || "audio/webm"], [`a${k + 1}`, m[2] || ""]); });
+    const box = f.querySelector("#s-hidden"); box.innerHTML = ""; hid.forEach(([k, v]) => { const ta = document.createElement("textarea"); ta.name = k; ta.value = v; ta.hidden = true; box.appendChild(ta); });
+    f.querySelector("#s-msg").textContent = `Sending ${items.length} recording${items.length > 1 ? "s" : ""}... Check the new tab.`;
+  };
+}
+
+/* ---------- routing ---------- */
+function route() {
+  halt();
+  const h = decodeURIComponent(location.hash.slice(1));
+  let m;
+  if ((m = /^react-((a1|a2|b1|b2)-\d+)$/i.exec(h))) { lv = m[2].toUpperCase(); md = "react"; const s = (S.react[lv] || []).find(x => x.id === m[1]); marks(); return s ? react(s) : list(); }
+  if ((m = /^(describe|talk)-(A1|A2|B1|B2)-(\d+)$/i.exec(h))) { md = m[1].toLowerCase(); lv = m[2].toUpperCase(); marks(); return timed(md, +m[3]); }
+  if (["react", "describe", "talk"].includes(h)) md = h;
+  marks(); list();
+}
+window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+route();
+}
+</script>
+<script src="https://komenskeho288.github.io/tabs.js" defer></script>
+</body></html>
