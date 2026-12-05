@@ -119,7 +119,7 @@ async function startRec(onStop) {
   rec.ondataavailable = e => e.data && e.data.size && chunks.push(e.data);
   meter(stream);
   rec.onstop = () => { stopMeter(); stream.getTracks().forEach(t => t.stop()); const blob = new Blob(chunks, { type: (chunks[0] && chunks[0].type) || rec.mimeType || "audio/webm" });
-    if (blob.size < 1500) { show("Nothing was recorded. Check that the right microphone is switched on, then try again.", "warn"); return; } const fr = new FileReader(); fr.onload = () => onStop({ blob, url: URL.createObjectURL(blob), data: fr.result }); fr.readAsDataURL(blob); };
+    if (blob.size < 1500) { show("Nothing was recorded. Check that the right microphone is switched on, then try again.", "warn"); return; } const fr = new FileReader(); fr.onload = () => onStop({ blob, url: fr.result, data: fr.result }); fr.readAsDataURL(blob); };
   rec.start(); return true;
 }
 let mctx = null, mraf = 0;
