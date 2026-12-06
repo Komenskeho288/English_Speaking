@@ -174,7 +174,7 @@ ${tree(770, 320, .5, '#2a6f4b')}${tree(25, 360, .45, '#2a6f4b')}${snow()}`, '#b8
 }
 /* CLASSROOM: teacher points at the board, girl puts her hand up, boy writes in his exercise book, boy sleeps on his desk */
 {
-  const teacher = person(660, 330, { s: 1.2, legs: [[72, 82], [84, 94]], arms: 'pointL', shirt: '#9b5de5', pants: '#2b2d42', skin: SK[2], hair: '#555', long: true });
+  const teacher = person(660, 330, { s: 1.2, legs: [[38, 44], [62, 68]], arms: 'pointL', shirt: '#9b5de5', pants: '#2b2d42', skin: SK[2], hair: '#555', long: true });
   const kids = [
     person(140, 470, { s: 1.3, legs: 'sit', arms: 'front', shirt: '#ffd23f', pants: '#2b2d42', skin: SK[0], hair: '#222' }),
     person(320, 470, { s: 1.3, reach: 1.45, legs: 'sit', arms: 'hand', shirt: '#ff4f6d', pants: '#2b2d42', skin: SK[3], long: true, hair: '#7b3f00', mouth: 'open' }),
