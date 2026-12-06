@@ -162,8 +162,8 @@ function list() {
     S.react[lv].map(s => `<a class="item" href="#react-${s.id}"><span class="tag">${esc(s.grammar)}</span><b>${esc(s.title)}</b><small>${s.prompts.length} prompts</small>${d["react-" + s.id] ? ' <span class="done">✓ done</span>' : ""}</a>`).join("") + "</div>";
   else if (md === "describe") h = `<h2>Describe: ${lv}</h2><p>Look at the picture, prepare for ${S.times[lv].prep} seconds, then talk for ${S.times[lv].talk} seconds.</p><div class="grid">` +
     S.describe[lv].map((t, i) => `<a class="item" href="#describe-${lv}-${i}"><img src="${picUrl((t.pics || [t.pic])[0])}" alt="" loading="lazy"><b>${esc(t.title)}</b>${d[`describe-${lv}-${i}`] ? '<span class="done">✓ done</span>' : ""}</a>`).join("") + "</div>";
-  else h = `<h2>Talk: ${lv}</h2><p>Choose a topic, prepare for ${S.times[lv].prep} seconds, then talk for ${S.times[lv].talk} seconds.</p><div class="safe">Don't say your surname, address or other private things. You can make things up!</div><p class="note">Your teacher may ask you to prepare a topic at home. Then talk from memory: don't read!</p><div class="grid">` +
-    S.talk[lv].map((t, i) => `<a class="item" href="#talk-${lv}-${i}"><b>${esc(t.topic)}</b><small>${esc(t.help.join(" · "))}</small>${d[`talk-${lv}-${i}`] ? ' <span class="done">✓ done</span>' : ""}</a>`).join("") + "</div>";
+  else h = `<h2>Talk: ${lv}</h2><p>Choose a topic, prepare for ${S.times[lv].prep} seconds, then talk for ${S.times[lv].talk} seconds.</p><p class="note">Topics are in A to Z order.</p><div class="safe">Don't say your surname, address or other private things. You can make things up!</div><p class="note">Your teacher may ask you to prepare a topic at home. Then talk from memory: don't read!</p><div class="grid">` +
+    S.talk[lv].map((t, i) => [t, i]).sort((a, b) => a[0].topic.localeCompare(b[0].topic, "en")).map(([t, i], n) => `<a class="item" href="#talk-${lv}-${i}"><b>${n + 1}. ${esc(t.topic)}</b><small>${esc(t.help.join(" · "))}</small>${d[`talk-${lv}-${i}`] ? ' <span class="done">✓ done</span>' : ""}</a>`).join("") + "</div>";
   app.innerHTML = h;
 }
 
