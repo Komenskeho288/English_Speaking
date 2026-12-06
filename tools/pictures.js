@@ -101,7 +101,7 @@ ${tree(610, 300, .55)}`);
   const jumper = person(260, 440, { legs: 'jump', arms: 'up', shirt: '#ffd23f', pants: '#1f6bff', long: true, hair: '#7b3f00', skin: SK[0], shoes: '#e63946', mouth: 'open' });
   const man = person(110, 470, { legs: 'walk', arms: 'umbrella', shirt: '#264653', pants: '#222', skin: SK[1] });
   const woman = person(640, 470, { legs: 'walk', arms: 'umbrella', shirt: '#9b5de5', pants: '#333', long: true, skin: SK[3], hair: '#111' });
-  const boy = person(740, 470, { s: .8, legs: 'run', arms: 'up', shirt: '#f4a261', pants: '#333', skin: SK[3], hair: '#111', mouth: 'sad' });
+  const boy = person(735, 470, { s: 1, legs: 'run', arms: 'up', shirt: '#f4a261', pants: '#333', skin: SK[3], hair: '#111', mouth: 'sad' });
   P.rain = W(`<rect y="0" width="800" height="500" fill="#7d8ba3"/>
 <rect x="30" y="80" width="220" height="260" fill="#c97b63"/><rect x="60" y="250" width="160" height="90" fill="#ffe7a8"/><text x="140" y="235" font-family="Arial,sans-serif" font-size="26" text-anchor="middle" fill="#fff">BAKERY</text>${[0, 1, 2].map(i => `<circle cx="${95 + i * 45}" cy="300" r="14" fill="#d9a441"/>`).join('')}
 <rect x="60" y="110" width="50" height="60" fill="#bfe3ff"/><rect x="170" y="110" width="50" height="60" fill="#bfe3ff"/>
@@ -111,7 +111,7 @@ ${tree(610, 300, .55)}`);
 <g stroke="#00e5ff" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M512 96 q-6 -24 -26 -30"/><path d="M514 94 q4 -28 22 -34"/><path d="M513 95 q0 -30 2 -42"/></g><g fill="#4cc9f0">${[[480, 74], [492, 62], [540, 66], [528, 54], [512, 46], [474, 90], [546, 82]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>
 <ellipse cx="262" cy="447" rx="80" ry="12" fill="#3f4b5c"/>${[-70, -50, 50, 70].map((d, i) => `<path d="M${262 + d} 440 l${d / 6} -${12 + i * 4}" stroke="#bfe3ff" stroke-width="4" stroke-linecap="round"/>`).join('')}
 ${jumper.svg}${man.svg}${umbrellaAt(man.rh, '#ff4f6d')}${woman.svg}${umbrellaAt(woman.rh, '#00b8a9')}
-${boy.svg}<rect x="${boy.lh[0] - 4}" y="${boy.lh[1] - 10}" width="${boy.rh[0] - boy.lh[0] + 8}" height="14" fill="#f1f1f1" stroke="#999"/><text x="${(boy.lh[0] + boy.rh[0]) / 2}" y="${boy.lh[1]}" font-size="8" text-anchor="middle" font-family="Arial">NEWS</text>
+${boy.svg}<g transform="translate(${(boy.lh[0] + boy.rh[0]) / 2} ${boy.lh[1] + 4})"><path d="M-46 4 Q0 -8 46 4 L46 -34 Q0 -46 -46 -34 Z" fill="#fafafa" stroke="#444" stroke-width="2"/><line x1="0" y1="-41" x2="0" y2="-2" stroke="#bbb" stroke-width="1.5"/><text x="-22" y="-22" font-size="13" font-weight="700" text-anchor="middle" font-family="Arial" fill="#222">NEWS</text><path d="M-40 -14 h34 M-40 -8 h30 M6 -32 h34 M6 -24 h34 M6 -16 h30 M6 -8 h34" stroke="#aaa" stroke-width="2"/></g>
 ${rain()}`);
 }
 /* BEACH: girl builds a sandcastle with a spade, man sleeps on a towel, boy swims, girl eats ice cream under the umbrella, boat, seagulls */
