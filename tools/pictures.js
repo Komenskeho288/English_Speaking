@@ -390,6 +390,81 @@ ${box(560, 470, 70, 50)}${boy.svg}
 ${box(640, 470, 50, 40)}${cat(640, 440, '#ff9f1c', true)}${zzz(660, 410)}
 ${neighbour.svg}<g transform="translate(${neighbour.lh[0]} ${neighbour.lh[1] - 4})"><rect x="-22" y="-2" width="44" height="5" fill="#ccc"/><path d="M-18 -2 v-18 q18 -10 36 0 v18 z" fill="#7a3b2e"/><path d="M-18 -18 q18 -10 36 0" stroke="#fff" stroke-width="3" fill="none"/></g>${txt(720, 330, 'Welcome!', 15, '#222')}`);
 }
+/* BUSIER B1/B2 VERSIONS of the A1/A2 scenes: same scene, more people and small stories */
+{
+  const add = (k, extra) => { P[k + '_busy'] = P[k].replace(/<\/svg>$/, extra + '</svg>'); };
+  const duck = (x, y, s = 1, c = '#ffd23f') => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-10" rx="14" ry="9" fill="${c}"/><circle cx="12" cy="-22" r="7" fill="${c}"/><path d="M18 -23 l8 2 l-8 3 z" fill="#f77f00"/><circle cx="13" cy="-24" r="1.3" fill="#222"/><line x1="-2" y1="-2" x2="-3" y2="2" stroke="#f77f00" stroke-width="2"/><line x1="4" y1="-2" x2="5" y2="2" stroke="#f77f00" stroke-width="2"/></g>`;
+  const blanket = (x, y, w, c = '#e63946') => `<path d="M${x} ${y} l${w} 0 l20 18 l-${w + 40} 0 z" fill="${c}"/><path d="M${x + w / 3} ${y} l-7 18 M${x + 2 * w / 3} ${y} l7 18" stroke="#fff" stroke-width="3"/>`;
+
+  /* PARK */
+  const climber = person(78, 262, { s: .55, arms: 'up', legs: 'jump', shirt: '#ff7f11', pants: '#2b2d42', skin: SK[2], hair: '#222', mouth: 'open' });
+  const tod = person(412, 478, { s: .5, arms: 'up', shirt: '#9b5de5', pants: '#ff8fab', skin: SK[0], hair: '#e9c46a', mouth: 'sad' });
+  const jog = person(330, 330, { s: .42, arms: 'run', legs: 'run', shirt: '#00b8a9', pants: '#222', skin: SK[3], hair: '#222', cap: '#e63946' });
+  add('park', `${climber.svg}<ellipse cx="96" cy="182" rx="14" ry="5" fill="#ff4f6d" transform="rotate(-15 96 182)"/>
+<g><line x1="668" y1="118" x2="712" y2="118" stroke="#666" stroke-width="1.5"/><path d="M478 102 h190 v32 h-190 l10 -16 z" fill="#fff" stroke="#e63946" stroke-width="2"/>${txt(578, 124, 'HAPPY BIRTHDAY, MUM!', 15, '#e63946', 800)}
+<g transform="translate(740 118)"><path d="M-28 0 q4 -8 30 -6 l14 -2 q8 2 0 6 l-14 2 q-26 4 -30 0z" fill="#fff" stroke="#555"/><path d="M-4 -6 l-8 -14 h6 l12 14 z M-4 6 l-8 12 h6 l12 -12z" fill="#e63946"/><path d="M-28 -2 l-6 -10 h6 l6 8z" fill="#e63946"/></g></g>
+${jog.svg}${tod.svg}${tears(tod.head)}<path d="M${tod.rh[0]} ${tod.rh[1]} q30 -120 -10 -250" stroke="#777" stroke-width="1.2" fill="none"/><ellipse cx="402" cy="210" rx="15" ry="19" fill="#06d6a0"/>
+<g transform="translate(560 330)"><ellipse cx="0" cy="0" rx="10" ry="7" fill="#b5651d"/><circle cx="9" cy="-6" r="5" fill="#b5651d"/><path d="M-8 -2 q-16 -10 -8 -24 q6 8 4 18" fill="#b5651d"/><circle cx="11" cy="-7" r="1.2" fill="#000"/><path d="M14 -4 l10 -2 l0 8 l-10 0z" fill="#f4e285" stroke="#9a7b2e"/></g>
+<g transform="translate(520 486)">${blanket(-50, -6, 80, '#4361ee')}<rect x="-30" y="-14" width="70" height="10" rx="5" fill="#06d6a0"/><circle cx="-38" cy="-10" r="9" fill="${SK[1]}"/><rect x="-48" y="-22" width="26" height="14" fill="#fff" stroke="#999" transform="rotate(-8 -38 -15)"/>${txt(-36, -12, 'NEWS', 7, '#222')}<line x1="40" y1="-9" x2="70" y2="-6" stroke="#2b2d42" stroke-width="8" stroke-linecap="round"/></g>${zzz(470, 455)}`);
+
+  /* RAIN */
+  const run = person(520, 472, { arms: [[-150, -170], [160, 170]], legs: 'run', shirt: '#ffd23f', pants: '#264653', skin: SK[1], hair: '#222', mouth: 'open' });
+  const windy = person(405, 472, { arms: [[150, 170], [140, 150]], legs: 'walk', shirt: '#2a9d8f', pants: '#333', skin: SK[0], hair: '#b5651d', mouth: 'open' });
+  add('rain', `<path d="M300 10 l-30 50 h22 l-26 50 l50 -64 h-22 l24 -36z" fill="#ffd23f"/>
+<circle cx="180" cy="135" r="13" fill="${SK[4]}"/><path d="M167 133 q13 -16 26 0" fill="#fff"/><rect x="168" y="122" width="24" height="9" fill="#fff"/><circle cx="175" cy="135" r="1.5"/><circle cx="185" cy="135" r="1.5"/><path d="M176 141 q4 3 8 0" stroke="#7a3b2e" fill="none"/>
+${windy.svg}<g transform="translate(${windy.rh[0]} ${windy.rh[1]})"><line x1="0" y1="0" x2="0" y2="-40" stroke="#333" stroke-width="3"/><path d="M-36 -76 Q0 -20 36 -76 Q18 -50 0 -40 Q-18 -50 -36 -76Z" fill="#9b5de5"/></g>
+<g transform="translate(330 285) rotate(-20)"><circle r="14" fill="#2b2d42"/><rect x="-20" y="2" width="40" height="5" rx="2" fill="#2b2d42"/></g>
+${run.svg}<rect x="${run.head[0] - 22}" y="${run.head[1] - 30}" width="44" height="22" fill="#ff8fab" stroke="#c9184a"/>
+${duck(300, 492, 1)}${duck(340, 494, .6)}${duck(365, 494, .6)}${duck(390, 494, .6)}`);
+
+  /* BEACH */
+  const guard = person(70, 382, { s: .8, legs: 'sit', arms: 'down', shirt: '#e63946', pants: '#e63946', skin: SK[2], hair: '#e9c46a', sleep: true, cap: '#fff' });
+  const surf = person(660, 292, { s: .6, arms: 'up', legs: 'jump', shirt: '#ffd23f', pants: '#1f6bff', skin: SK[0], hair: '#222', mouth: 'open' });
+  add('beach', `<g stroke="#fff" stroke-width="5"><line x1="40" y1="470" x2="54" y2="390"/><line x1="100" y1="470" x2="86" y2="390"/><line x1="46" y1="440" x2="94" y2="440"/></g><rect x="44" y="380" width="52" height="10" fill="#fff"/>${guard.svg}${zzz(92, 300)}<rect x="40" y="250" width="60" height="18" fill="#e63946"/>${txt(70, 264, 'LIFEGUARD', 9, '#fff')}
+<path d="M600 310 q30 -30 120 -14 q-40 0 -70 20 z" fill="#fff" opacity=".85"/>${surf.svg}<rect x="625" y="292" width="70" height="10" rx="5" fill="#ff7f11" transform="rotate(-8 660 297)"/>
+<g transform="translate(588 474)"><ellipse cx="0" cy="0" rx="14" ry="9" fill="#e63946"/><path d="M-12 -4 q-10 -12 -4 -16 q2 6 6 8 M12 -4 q10 -12 4 -16 q-2 6 -6 8" fill="#e63946"/><circle cx="-4" cy="-8" r="2" fill="#222"/><circle cx="4" cy="-8" r="2" fill="#222"/></g>${txt(620, 445, 'OUCH!', 13, '#e63946', 800)}
+<g transform="translate(300 302) rotate(-30)"><rect x="-6" y="-14" width="12" height="24" rx="4" fill="#6abf69" opacity=".85"/><rect x="-3" y="-20" width="6" height="7" fill="#6abf69"/><rect x="-3" y="-8" width="6" height="12" fill="#fff"/></g>
+<g transform="translate(330 400)"><circle r="16" fill="#fff"/><path d="M0 -16 A16 16 0 0 1 16 0 L0 0Z" fill="#e63946"/><path d="M0 16 A16 16 0 0 1 -16 0 L0 0Z" fill="#1f6bff"/></g>`);
+
+  /* KITCHEN */
+  add('kitchen', `<rect x="250" y="300" width="56" height="34" rx="6" fill="#c0c0c0"/><rect x="262" y="296" width="12" height="4" fill="#333"/><rect x="282" y="296" width="12" height="4" fill="#333"/>
+<g transform="translate(270 240) rotate(-20)"><rect x="-10" y="-12" width="20" height="22" rx="5" fill="#8d5524"/><rect x="-8" y="-10" width="16" height="18" rx="4" fill="#d4a373"/></g><g transform="translate(305 200) rotate(25)"><rect x="-10" y="-12" width="20" height="22" rx="5" fill="#3d2a1e"/></g><path d="M300 190 q-8 -12 2 -24 q-10 -10 0 -22" stroke="#666" stroke-width="4" fill="none" opacity=".6"/>
+<g transform="translate(96 330)"><g transform="rotate(-80)"><rect x="-12" y="-36" width="24" height="36" fill="#fff" stroke="#999"/><path d="M-12 -36 l12 -10 l12 10z" fill="#4361ee"/>${txt(0, -12, "MILK", 8, "#4361ee")}</g><path d="M-36 4 q-4 40 2 140" stroke="#fff" stroke-width="6" fill="none"/></g><ellipse cx="62" cy="480" rx="44" ry="8" fill="#fff"/>
+<g transform="translate(320 485)"><ellipse cx="0" cy="0" rx="20" ry="6" fill="#fff"/><circle cx="0" cy="-1" r="6" fill="#ffb703"/><path d="M-14 -4 l4 -10 l4 6 l4 -8" stroke="#eee" stroke-width="4" fill="#fff"/></g><g transform="translate(250 482)"><ellipse cx="0" cy="0" rx="16" ry="5" fill="#fff"/><circle cx="2" cy="-1" r="5" fill="#ffb703"/></g>
+<g transform="translate(590 268)"><path d="M-40 0 q-6 -16 10 -14 q4 -14 18 -6 q10 -12 22 0 q16 -6 18 8 q14 2 8 14 z" fill="#fff"/><path d="M-36 2 q-2 18 -8 26 M34 2 q4 14 2 22" stroke="#fff" stroke-width="6" fill="none"/></g>
+${txt(400, 34, 'SMOKE ALARM: BEEP! BEEP!', 0, '#000')}<g transform="translate(470 30)"><rect x="-18" y="0" width="36" height="10" rx="5" fill="#fff" stroke="#999"/><circle cx="0" cy="12" r="4" fill="#e63946"/></g>${txt(520, 70, 'BEEP!', 18, '#e63946', 800)}`);
+
+  /* SNOW */
+  const shov = person(190, 330, { s: .55, arms: 'swing', legs: 'wide', shirt: '#2a9d8f', pants: '#2b2d42', skin: SK[0], hair: '#888', hat: '#e63946' });
+  const seller = person(520, 430, { s: .7, arms: 'front', shirt: '#9b5de5', pants: '#333', skin: SK[1], hair: '#222', hat: '#ffd23f' });
+  add('snow', `${shov.svg}<line x1="${shov.rh[0]}" y1="${shov.rh[1]}" x2="${shov.rh[0] + 14}" y2="${shov.rh[1] + 20}" stroke="#7a4a24" stroke-width="3"/><path d="M${shov.rh[0] + 8} ${shov.rh[1] + 20} h14 v8 h-14z" fill="#555"/>
+<g transform="translate(110 468)"><line x1="-30" y1="-4" x2="20" y2="-50" stroke="#e63946" stroke-width="5"/><line x1="-14" y1="-2" x2="34" y2="-44" stroke="#e63946" stroke-width="5"/><line x1="-6" y1="-10" x2="-4" y2="-40" stroke="#2b2d42" stroke-width="9" stroke-linecap="round"/><line x1="6" y1="-10" x2="10" y2="-38" stroke="#2b2d42" stroke-width="9" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="34" ry="12" fill="#fff" stroke="#bcd" stroke-width="2"/></g>${txt(110, 400, 'Help!', 14, '#2b2d42', 800)}
+${seller.svg}<rect x="470" y="420" width="110" height="60" fill="#8b5a2b"/><rect x="465" y="350" width="120" height="16" fill="#e63946"/>${txt(525, 362, 'HOT CHOCOLATE', 11, '#fff', 800)}<line x1="472" y1="366" x2="472" y2="420" stroke="#555" stroke-width="3"/><line x1="578" y1="366" x2="578" y2="420" stroke="#555" stroke-width="3"/>${cup(500, 416)}${cup(550, 416)}<path d="M500 404 q-4 -8 2 -14 M550 404 q-4 -8 2 -14" stroke="#aaa" stroke-width="2" fill="none"/>
+<circle cx="300" cy="380" r="7" fill="#fff" stroke="#bcd"/><path d="M284 384 h-14 M286 378 h-10" stroke="#bcd" stroke-width="2"/>
+<g stroke="#333" stroke-width="2"><line x1="640" y1="0" x2="800" y2="60"/></g><g transform="translate(720 30) rotate(20)"><line x1="0" y1="0" x2="0" y2="20" stroke="#333" stroke-width="2"/><rect x="-14" y="20" width="28" height="6" fill="#1f6bff"/></g>`);
+
+  /* CLASSROOM */
+  add('classroom', `${txt(375, 210, 'TEST TOMORROW!', 22, '#ffd23f', 800)}
+<g transform="translate(370 300) rotate(-10)"><path d="M-22 0 L22 -4 L-22 -12 L-12 -4 Z" fill="#fff" stroke="#999"/></g><path d="M200 330 q80 -40 150 -30" stroke="#999" stroke-dasharray="4 5" fill="none"/>
+<g transform="translate(730 480)"><rect x="-50" y="-20" width="100" height="20" fill="#8b5a2b"/><rect x="-46" y="-80" width="92" height="60" fill="#8fd3ff" opacity=".8" stroke="#555" stroke-width="3"/>${[[-20, -50, '#ff7f11'], [15, -38, '#ffd23f']].map(([x, y, c]) => `<g transform="translate(${x} ${y})"><ellipse rx="10" ry="6" fill="${c}"/><path d="M8 0 l8 -6 v12z" fill="${c}"/><circle cx="-5" cy="-1" r="1.4"/></g>`).join('')}<g transform="translate(10 -110) rotate(-30)"><ellipse rx="10" ry="6" fill="#ff4f6d"/><path d="M8 0 l8 -6 v12z" fill="#ff4f6d"/><circle cx="-5" cy="-1" r="1.4"/></g><path d="M0 -84 q4 -12 8 -16" stroke="#8fd3ff" stroke-width="3" fill="none"/></g>
+<g transform="translate(60 490)"><path d="M-20 -40 h40 l-5 40 h-30z" fill="#6c757d"/>${[[-10, -44], [6, -46], [-2, -54], [28, -6], [40, -2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#bbb"/>`).join('')}</g>
+<g transform="translate(160 190)"><rect x="-14" y="0" width="28" height="22" fill="#c1121f"/><path d="M0 0 q-14 -20 -4 -36 M0 0 q10 -20 18 -28 M0 0 q0 -24 2 -40" stroke="#2e9e4f" stroke-width="5" fill="none"/></g>`);
+
+  /* MARKET */
+  const busker = person(330, 470, { s: .85, arms: [[-20, 80], [40, -80]], legs: 'wide', shirt: '#264653', pants: '#6c757d', skin: SK[3], hair: '#222', cap: '#e63946' });
+  add('market', `<path d="M10 222 Q110 246 200 226" stroke="#555" stroke-width="2" fill="none"/>${[[40, '#e63946'], [80, '#4361ee'], [125, '#ffd23f'], [165, '#06d6a0']].map(([x, c], i) => `<rect x="${x - 9}" y="${228 + (i % 3) * 2}" width="18" height="24" fill="${c}"/>`).join('')}
+${busker.svg}${guitar([busker.lh[0] + 4, busker.lh[1] + 4], -50)}<path d="M350 492 h30 l-4 -10 h-22z" fill="#555"/><circle cx="360" cy="484" r="3" fill="#ffd23f"/><circle cx="370" cy="484" r="3" fill="#ffd23f"/>${note(300, 360)}${note(370, 340, '#e63946', 10)}
+${pigeon(700, 255, -1)}<path d="M672 252 l18 -6 l2 10 z" fill="#ffd23f"/>
+<g transform="translate(440 494)"><path d="M0 0 h28 v-8 q-6 -6 -14 -4 l-14 -10z" fill="#e63946"/></g>`);
+
+  /* STATION */
+  const mum = person(375, 470, { arms: 'front', legs: 'walk', shirt: '#06d6a0', pants: '#3d5a80', skin: SK[2], hair: '#222', long: true });
+  add('station', `<g transform="translate(90 60)"><path d="M0 0 l20 -10 v40 l-20 -10z" fill="#555"/><rect x="-10" y="0" width="10" height="20" fill="#555"/></g>${bubble(215, 70, 'We apologise for the delay...', 210)}
+${mum.svg}<g transform="translate(440 465)"><path d="M-30 -40 h50 q6 30 -10 34 h-36 q-10 -10 -4 -34z" fill="#9b5de5"/><path d="M-30 -40 q10 -26 40 -16 l-4 16z" fill="#7b2cbf"/><circle cx="-22" cy="0" r="7" fill="#222"/><circle cx="14" cy="0" r="7" fill="#222"/><line x1="20" y1="-40" x2="${mum.rh[0] - 440}" y2="${mum.rh[1] - 465}" stroke="#333" stroke-width="3"/></g>${txt(440, 400, 'WAAAH!', 14, '#e63946', 800)}
+${pigeon(620, 490)}${pigeon(655, 492, -1)}${[0, 1, 2, 3].map(i => `<circle cx="${630 + i * 9}" cy="${494 - i % 2 * 3}" r="2" fill="#e9c46a"/>`).join('')}
+<g transform="translate(250 488)">${cup(0, 0, 80)}<ellipse cx="22" cy="6" rx="24" ry="5" fill="#7a4a24"/></g>
+<path d="M760 420 l8 -40" stroke="#1f6bff" stroke-width="4"/><path d="M745 385 q22 -26 46 0z" fill="#1f6bff"/>`);
+}
 
 fs.mkdirSync(out, { recursive: true });
 for (const k in P) fs.writeFileSync(`${out}/${k}.svg`, P[k]);
