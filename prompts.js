@@ -219,7 +219,7 @@ window.SPEAKING = {
       { pics: ["market", "station"], title: "Compare: busy places", help: ["Compare the atmosphere in the two places.", "How might the people be feeling?", "Do you like busy places?"], start: ["Both places are busy, but the atmosphere is...", "The people at the market seem..., whereas...", "I'm the kind of person who..."] },
       { pics: ["kitchen", "classroom"], title: "Compare: learning at home and at school", help: ["What are people learning in each picture?", "What is the best way to learn a practical skill?", "What should schools teach more of?"], start: ["In the first picture, a girl is learning to..., whereas...", "I'd say the best way is...", "Schools should definitely teach..."] },
       { pic: "station", title: "Speculate: what's the story?", help: ["Who are these people? Where are they going?", "What might have happened before?", "What will happen next?"], start: ["The man with the suitcase could be...", "She must have overslept, because...", "I imagine that..."] },
-      { pic: "classroom", title: "Speculate: what's going on?", help: ["Why is the teacher waving?", "Why is one student asleep?", "What would make the lesson more interesting?"], start: ["It looks as though...", "He may have been up late...", "If I were the teacher, I'd..."] }
+      { pic: "classroom", title: "Speculate: what's going on?", help: ["Why is the teacher floating in the air?", "Why is one student asleep?", "What would make the lesson more interesting?"], start: ["It looks as though...", "He may have been up late...", "If I were the teacher, I'd..."] }
     ]
   },
 
