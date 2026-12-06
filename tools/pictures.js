@@ -127,8 +127,8 @@ ${rain()}`);
 <rect y="330" width="800" height="170" fill="#ffe29a"/>
 <path d="M150 470 L160 420 L200 420 L210 470 Z M168 420 L168 400 L176 400 L176 410 L184 410 L184 400 L192 400 L192 420 Z" fill="#e9c46a" stroke="#c9a227" stroke-width="2"/><line x1="180" y1="400" x2="180" y2="380" stroke="#555" stroke-width="2"/><path d="M180 380 L196 386 L180 392Z" fill="#e63946"/>
 ${builder.svg}${line(builder.rh, [builder.rh[0] - 10, builder.rh[1] + 30], '#8b5a2b', 4)}<path d="M${builder.rh[0] - 18} ${builder.rh[1] + 28} h16 l-4 12 h-8 z" fill="#1f6bff"/><path d="M290 470 L296 448 L320 448 L326 470 Z" fill="#ffd23f"/><path d="M296 448 Q308 432 320 448" stroke="#333" stroke-width="2" fill="none"/>
-<rect x="380" y="430" width="200" height="34" rx="8" fill="#f15bb5"/><rect x="380" y="442" width="200" height="8" fill="#fff" opacity=".6"/>
-<g transform="translate(560 452) rotate(-90)">${sleeper.svg}</g>${zzz(560, 400)}
+<g transform="translate(0 -38) rotate(26 480 447)"><rect x="380" y="430" width="200" height="34" rx="8" fill="#f15bb5"/><rect x="380" y="442" width="200" height="8" fill="#fff" opacity=".6"/>
+<g transform="translate(540 438) rotate(-90)">${sleeper.svg}</g></g>${zzz(418, 362)}
 <g transform="translate(720 470)"><line x1="0" y1="0" x2="-30" y2="-160" stroke="#666" stroke-width="5"/><path d="M-110 -140 Q-30 -220 50 -140 Z" fill="#ffd23f"/><path d="M-110 -140 Q-70 -190 -30 -195 L-30 -140Z" fill="#ff4f6d"/></g>
 ${iceGirl.svg}${ice(iceGirl.lh)}
 <g stroke="#333" stroke-width="3" fill="none"><path d="M300 140 q10 -10 20 0 q10 -10 20 0"/><path d="M380 110 q7 -7 14 0 q7 -7 14 0"/></g>
