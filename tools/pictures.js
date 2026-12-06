@@ -75,6 +75,7 @@ const W = (body, sky = '#8fd3ff') => `<svg xmlns="http://www.w3.org/2000/svg" vi
 const rain = () => [...Array(90)].map((_, i) => { const x = (i * 97) % 800, y = (i * 53) % 420; return `<line x1="${x}" y1="${y}" x2="${x - 6}" y2="${y + 18}" stroke="#dbe9ff" stroke-width="2" opacity=".8"/>`; }).join('');
 const snow = () => [...Array(80)].map((_, i) => `<circle cx="${(i * 89) % 800}" cy="${(i * 61) % 440}" r="${2 + i % 3}" fill="#fff"/>`).join('');
 const clock = (x, y, h, m, r = 30) => { const ha = (h % 12 + m / 60) * 30, ma = m * 6; return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#333" stroke-width="4"/>${line([x, y], [x + Math.sin(R(ha)) * r * .5, y - Math.cos(R(ha)) * r * .5], '#333', 4)}${line([x, y], [x + Math.sin(R(ma)) * r * .78, y - Math.cos(R(ma)) * r * .78], '#333', 3)}`; };
+const note = (x, y, c = '#9b5de5', d = 0) => `<g transform="translate(${x} ${y}) rotate(${d})" fill="${c}"><ellipse cx="0" cy="0" rx="7" ry="5" transform="rotate(-20)"/><rect x="5" y="-26" width="3" height="26"/><path d="M5 -26 q12 4 10 16 q-2 -8 -10 -9 z"/></g>`;
 const P = {};
 
 /* PARK: boy kicks a ball, girl reads a book on the bench, boy eats an ice cream, girl walks her dog, another dog pees on a tree, kite */
@@ -142,7 +143,7 @@ ${clock(370, 80, 6, 0)}
 <rect x="0" y="330" width="800" height="22" fill="#2a9d8f"/><rect x="0" y="352" width="800" height="88" fill="#264653"/>${[100, 300, 500, 700].map(x => `<rect x="${x - 60}" y="366" width="120" height="60" rx="4" fill="#2f5d6e"/><rect x="${x - 10}" y="380" width="20" height="5" rx="2" fill="#ccc"/>`).join('')}
 <rect x="560" y="306" width="120" height="26" rx="4" fill="#555"/><rect x="584" y="270" width="72" height="38" rx="6" fill="#c0c0c0"/><path d="M600 262 Q610 244 603 226 M626 262 Q636 244 629 226" stroke="#bbb" stroke-width="3" fill="none"/>
 ${dad.svg}<rect x="${dad.lh[0] - 30}" y="${dad.lh[1] + 2}" width="90" height="10" rx="3" fill="#c9a227"/>${[0, 1, 2].map(i => `<rect x="${dad.lh[0] - 24 + i * 16}" y="${dad.lh[1] - 6}" width="12" height="8" rx="3" fill="#f77f00"/>`).join('')}<path d="M${dad.rh[0] - 4} ${dad.rh[1]} l30 -4 l0 6 z" fill="#ccc" stroke="#888"/>
-${girl.svg}<path d="M${bx - 36} ${by - 6} Q${bx} ${by + 34} ${bx + 36} ${by - 6} Z" fill="#fff" stroke="#999" stroke-width="2"/><ellipse cx="${bx}" cy="${by - 6}" rx="36" ry="9" fill="#f4d58d" stroke="#999" stroke-width="2"/>${line(girl.rh, [bx + 4, by - 40], '#8b5a2b', 4)}
+${girl.svg}<path d="M${bx - 36} ${by - 6} Q${bx} ${by + 34} ${bx + 36} ${by - 6} Z" fill="#fff" stroke="#999" stroke-width="2"/><ellipse cx="${bx}" cy="${by - 6}" rx="36" ry="9" fill="#f4d58d" stroke="#999" stroke-width="2"/>${line(girl.rh, [bx + 4, by - 40], '#8b5a2b', 4)}${note(girl.head[0] + 40, girl.head[1] - 10, '#9b5de5', 10)}${note(girl.head[0] + 66, girl.head[1] - 40, '#ff4f6d', -8)}${note(girl.head[0] + 92, girl.head[1] - 18, '#1f6bff', 12)}
 <g transform="translate(720 470)"><rect x="-34" y="-62" width="68" height="10" fill="#8b5a2b"/><rect x="-30" y="-120" width="8" height="68" fill="#8b5a2b"/><rect x="-30" y="-52" width="6" height="52" fill="#8b5a2b"/><rect x="24" y="-52" width="6" height="52" fill="#8b5a2b"/>${cat(4, -62, '#ff9f1c', true)}</g>${zzz(735, 380)}`, '#fff3d6');
 }
 /* SNOW: children build a snowman, a boy throws a snowball, a girl sledges, a man skis */
