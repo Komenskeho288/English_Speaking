@@ -212,7 +212,7 @@ function timed(kind, idx) {
   const pics = kind === "describe" ? (T.pics || [T.pic]) : [];
   app.innerHTML = `<a class="btn back" href="#${kind}">← All ${kind === "describe" ? "pictures" : "topics"}</a>
   <div class="row"><span class="tag">${lv}</span><span class="tag">Prepare ${tm.prep} s · Talk ${tm.talk} s</span></div>
-  <h2 style="margin:10px 0 4px;font-size:clamp(24px,3.6vw,32px)">${esc(title)}</h2>
+  <h2 style="margin:10px 0 4px;font-size:clamp(24px,3.6vw,32px)">${esc(title)}</h2>${kind === "describe" ? `<p class="task-do" style="font-size:19px;font-weight:700;margin:0 0 10px">${esc(T.do || (T.pics ? "Compare the two pictures." : "Describe the picture."))}</p>` : ""}
   ${pics.length ? `<div class="pics">${pics.map((p, k) => `<img src="${picUrl(p)}" alt="Picture ${k + 1} to describe">`).join("")}</div>` : ""}
   <div class="safe">Don't say your surname, address or other private things. You can make things up!</div>
   <div class="two"><div><h3>Think about</h3><ul class="help">${T.help.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
