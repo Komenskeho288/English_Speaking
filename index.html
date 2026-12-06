@@ -99,7 +99,7 @@ const markDone = id => { const d = done(); d[id] = 1; try { localStorage.setItem
 
 /* ---------- sound ---------- */
 let player = null;
-function stopSound() { try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.onended = null; player.pause(); player = null; } }
+function stopSound() { document.querySelectorAll("audio.mine").forEach(a => a.pause()); try { speechSynthesis.cancel(); } catch (e) {} if (player) { player.onended = null; player.pause(); player = null; } }
 function speak(text, cb) {
   try { const u = window._utt = new SpeechSynthesisUtterance(String(text).replace(/\.\.\./g, ",")); u.lang = acc === "us" ? "en-US" : "en-GB"; u.rate = lv === "A1" ? .85 : .95; let fired = false; const end = () => { if (!fired) { fired = true; cb && cb(); } }; u.onend = end; u.onerror = end; speechSynthesis.speak(u); }
   catch (e) { cb && cb(); }
@@ -177,17 +177,16 @@ function react(set) {
     <div class="prompt hidden" id="pt">${esc(q.say)}</div>
     <div class="row"><button class="btn main" id="hear">▶ Play the prompt</button><button class="btn" id="showt">Show the words</button></div>
     <div class="stage"><button class="mic" id="mic">Record</button><div><div class="msg" id="msg">Press Play. Then you have ${S.think} seconds to think, and the recording starts by itself.</div><div class="level" id="level" hidden><i></i></div>${recs[i] ? `<audio class="mine" controls src="${recs[i].url}"></audio>` : '<span id="mineBox"></span>'}
-    <div class="row" style="margin-top:8px"><button class="btn" id="me" ${recs[i] ? "" : "disabled"}>▶ My answer</button><button class="btn" id="mod" ${recs[i] ? "" : "disabled"}>Show model answers</button></div></div></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="mod" ${recs[i] ? "" : "disabled"}>Show model answers</button></div></div></div>
     <div id="models"></div>
     <div class="nav"><button class="btn" id="prev" ${i ? "" : "disabled"}>Back</button><button class="btn main" id="next">${i < P.length - 1 ? "Next" : "Finish"}</button></div>`;
     const pt = document.getElementById("pt"), mb = document.getElementById("mic");
-    const got = r => { recs[i] = r; const old = app.querySelector("audio.mine, #mineBox"); if (old) old.outerHTML = `<audio class="mine" controls src="${r.url}"></audio>`; document.getElementById("me").disabled = false; document.getElementById("mod").disabled = false; mb.className = "mic"; mb.textContent = "Record again"; mb.onclick = think; show("Listen to yourself. Happy with it? If not, record again.", "good"); };
+    const got = r => { recs[i] = r; const old = app.querySelector("audio.mine, #mineBox"); if (old) old.outerHTML = `<audio class="mine" controls src="${r.url}"></audio>`; document.getElementById("mod").disabled = false; mb.className = "mic"; mb.textContent = "Record again"; mb.onclick = think; show("Listen to yourself. Happy with it? If not, record again.", "good"); };
     const goRec = async () => { clearInterval(timer); mb.onclick = null; if (await startRec(got)) { mb.className = "mic rec"; mb.textContent = "Stop"; show("Recording... press Stop when you finish."); mb.onclick = () => { mb.onclick = null; stopRec(); }; } else { mb.className = "mic"; mb.textContent = "Record"; mb.onclick = think; } };
     const think = () => { halt(); let left = S.think; mb.className = "mic think"; mb.textContent = "I'm ready"; mb.onclick = goRec; const t = () => show(`Think time: ${left} s. Press "I'm ready" to start sooner.`); t(); timer = setInterval(() => { left--; if (left <= 0) goRec(); else t(); }, 1000); };
     mb.onclick = think;
     document.getElementById("hear").onclick = () => { halt(); mb.className = "mic"; mb.textContent = "Record"; mb.onclick = think; show("Listen..."); say(key, q.say, () => { if (!heard) { heard = true; } pt.classList.remove("hidden"); think(); }); };
     document.getElementById("showt").onclick = () => pt.classList.remove("hidden");
-    document.getElementById("me").onclick = () => recs[i] && playUrl(recs[i].url);
     document.getElementById("mod").onclick = () => { pt.classList.remove("hidden"); document.getElementById("models").innerHTML = q.models.map((m, k) => `<div class="model"><span><b>Example ${k + 1}:</b> ${esc(m)}</span><button class="btn" data-k="${k}">▶ Listen</button></div>`).join("") + '<p class="note">Your answer can be different. Many answers are good!</p>'; document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => say(`${key}-m${+b.dataset.k + 1}`, q.models[b.dataset.k])); };
     document.getElementById("prev").onclick = () => { i--; draw(); };
     document.getElementById("next").onclick = () => { if (i < P.length - 1) { i++; draw(); } else summary(); };
@@ -219,12 +218,12 @@ function timed(kind, idx) {
   <div class="two"><div><h3>Think about</h3><ul class="help">${T.help.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
   <div><h3>Start like this</h3><div class="starts">${T.start.map(x => `<span>${esc(x)}</span>`).join("")}</div></div></div>
   <div class="stage"><div id="ringbox">${ring(1, tm.prep + "s", "var(--sun)")}</div><div><div class="level" id="level" hidden><i></i></div><div class="msg" id="msg">Press Start: ${tm.prep} seconds to prepare, then ${tm.talk} seconds to talk. The recording starts by itself.</div>
-  <div class="row" style="margin-top:8px"><button class="btn main" id="go">Start</button><button class="btn" id="skip" disabled>I'm ready, start talking</button><button class="btn" id="pause" hidden>⏸ Pause</button><button class="btn" id="stop" hidden>Stop</button><button class="btn" id="me" disabled>▶ My talk</button></div></div></div>
+  <div class="row" style="margin-top:8px"><button class="btn main" id="go">Start</button><button class="btn" id="skip" disabled>I'm ready, start talking</button><button class="btn" id="pause" hidden>⏸ Pause</button><button class="btn" id="stop" hidden>Stop</button></div></div></div>
   <div id="minebox"></div><div id="sendbox"></div>`;
   const box = document.getElementById("ringbox"), goB = document.getElementById("go"), skip = document.getElementById("skip"), stopB = document.getElementById("stop");
   const pauseB = document.getElementById("pause"), canPause = S.pause && S.pause.includes(lv); let paused = false;
   const countdown = (sec, col, tick, end) => { let left = sec; clearInterval(timer); box.innerHTML = ring(1, left + "s", col); timer = setInterval(() => { if (paused) return; left--; box.innerHTML = ring(Math.max(0, left) / sec, Math.max(0, left) + "s", col); tick && tick(left); if (left <= 0) { clearInterval(timer); end(); } }, 1000); };
-  const got = r => { last = r; markDone(id); document.getElementById("minebox").innerHTML = `<audio class="mine" controls src="${r.url}"></audio>`; stopB.hidden = true; pauseB.hidden = true; paused = false; box.innerHTML = ring(1, tm.prep + "s", "var(--sun)"); goB.disabled = false; goB.textContent = "Try again"; document.getElementById("me").disabled = false; show("Time! Listen to your talk. Not happy? Try again.", "good");
+  const got = r => { last = r; markDone(id); document.getElementById("minebox").innerHTML = `<audio class="mine" controls src="${r.url}"></audio>`; stopB.hidden = true; pauseB.hidden = true; paused = false; box.innerHTML = ring(1, tm.prep + "s", "var(--sun)"); goB.disabled = false; goB.textContent = "Try again"; show("Time! Listen to your talk. Not happy? Try again.", "good");
     document.getElementById("sendbox").innerHTML = sendForm(); wireSend(`${kind === "describe" ? "Describe" : "Talk"}: ${title}`, [{ label: title, r }]); };
   const talk = async () => { clearInterval(timer); skip.disabled = true;
     if (!await startRec(got)) { goB.disabled = false; return; }
@@ -234,7 +233,6 @@ function timed(kind, idx) {
   skip.onclick = talk;
   stopB.onclick = () => { clearInterval(timer); paused = false; if (rec && rec.state === "paused") rec.resume(); stopRec(); };
   pauseB.onclick = () => { if (!rec) return; if (!paused) { rec.pause(); paused = true; pauseB.textContent = "▶ Continue"; show("Paused. Think, then press Continue."); } else { rec.resume(); paused = false; pauseB.textContent = "⏸ Pause"; show("Recording... keep talking!"); } };
-  document.getElementById("me").onclick = () => last && playUrl(last.url);
 }
 
 /* ---------- Send to my teacher ---------- */
@@ -276,6 +274,7 @@ function route() {
   if (["react", "describe", "talk"].includes(h)) md = h;
   marks(); list();
 }
+document.addEventListener("play", e => { if (e.target.matches && e.target.matches("audio.mine")) { try { speechSynthesis.cancel(); } catch (x) {} if (player) { player.onended = null; player.pause(); player = null; } document.querySelectorAll("audio.mine").forEach(a => a !== e.target && a.pause()); } }, true);
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 route();
 }
