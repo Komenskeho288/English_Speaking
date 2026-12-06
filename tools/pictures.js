@@ -78,7 +78,7 @@ const clock = (x, y, h, m, r = 30) => { const ha = (h % 12 + m / 60) * 30, ma = 
 const note = (x, y, c = '#9b5de5', d = 0) => `<g transform="translate(${x} ${y}) rotate(${d})" fill="${c}"><ellipse cx="0" cy="0" rx="7" ry="5" transform="rotate(-20)"/><rect x="5" y="-26" width="3" height="26"/><path d="M5 -26 q12 4 10 16 q-2 -8 -10 -9 z"/></g>`;
 const P = {};
 
-/* PARK: boy kicks a ball, girl reads a book on the bench, boy eats an ice cream, girl walks her dog, another dog pees on a tree, kite */
+/* PARK: boy kicks a ball, girl reads a book on the bench, boy eats an ice cream, girl walks her dog, her dog pees, kite */
 {
   const kick = person(210, 440, { legs: 'kick', arms: [[-60, -90], [50, 80]], shirt: '#ffd23f', pants: '#1f6bff', skin: SK[2] });
   const reader = person(500, 400, { legs: 'sit', arms: 'front', shirt: '#ff4f6d', pants: '#3d5a80', long: true, hair: '#d9a441', skin: SK[4] });
@@ -94,7 +94,7 @@ ${reader.svg}${book([(reader.lh[0] + reader.rh[0]) / 2, reader.lh[1]], '#1f6bff'
 ${kick.svg}${ball(kick.svg ? 290 : 0, 426)}<path d="M265 420 q8 -4 12 0 M262 430 q8 -2 12 2" stroke="#fff" stroke-width="2" fill="none"/>
 ${iceBoy.svg}${ice(iceBoy.rh)}${kiteKid.svg}
 ${walker.svg}${dog(730, 470, '#a0522d', { pee: true })}${line(walker.rh, [705, 444], '#c00', 2)}
-${tree(610, 300, .55)}${dog(640, 318, '#d9a441', { pee: true, flip: true })}`);
+${tree(610, 300, .55)}`);
 }
 /* RAIN: girl jumps in a puddle, man and woman with umbrellas, boy holds a newspaper over his head, bus */
 {
