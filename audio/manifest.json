@@ -67,11 +67,9 @@
 "a1-3-8": "There are three.",
 "a1-3-8-m1": "How many cats are there?",
 "a1-3-8-m2": "How many books are there?",
-"a1-4-1": "Tom is...",
-"a1-4-1-m1": "Tom is cooking eggs.",
-"a1-4-1-m2": "Tom is making breakfast.",
-"a1-4-2": "Anna is...",
-"a1-4-2-m1": "Anna is swimming.",
+"a1-4-1": "Archie is...",
+"a1-4-1-m1": "Archie is cooking eggs.",
+"a1-4-1-m2": "Archie is making breakfast.",
 "a1-4-3": "I'm reading a comic.",
 "a1-4-3-m1": "What are you doing?",
 "a1-4-3-m2": "What are you reading?",
@@ -375,5 +373,7 @@
 "a1-3-5-m1": "Where is the café?",
 "b2-1-1": "Should homework be banned? Give one reason.",
 "b2-1-1-m1": "I don't think it should be banned completely, because a little practice helps you remember, but it shouldn't take all evening.",
-"b2-4-7-m2": "Of course. If you go down this street, there's a great café on the left."
+"b2-4-7-m2": "Of course. If you go down this street, there's a great café on the left.",
+"a1-4-2": "Edie is...",
+"a1-4-2-m1": "Edie is swimming."
 }
