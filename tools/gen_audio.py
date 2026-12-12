@@ -13,7 +13,7 @@ k = Kokoro(MODEL + "/kokoro-v1.0.onnx", MODEL + "/voices-v1.0.bin")
 g2p = {"uk": en.G2P(trf=False, british=True, fallback=None), "us": en.G2P(trf=False, british=False, fallback=None)}
 PROMPT = {"uk": "bf_isabella", "us": "af_heart"}; MODELV = {"uk": "bm_fable", "us": "am_puck"}
 SPEED = {"A1": 0.82, "A2": 0.88, "B1": 0.92, "B2": 0.95}
-LEX = {"banned": ("bˈand", "bˈænd"), "café": ("kˈafA", "kæfˈA"), "Brno": ("bˈɜːnQ", "bˈɜɹnO"), "Marie": ("məɹˈiː", "məɹˈi")}
+LEX = {"banned": ("bˈand", "bˈænd"), "café": ("kˈafA", "kæfˈA"), "Brno": ("bˈɜːnQ", "bˈɜɹnO"), "Marie": ("məɹˈiː", "məɹˈi"), "Edie": ("ˈiːdi", "ˈidi"), "Archie": ("ˈɑːʧi", "ˈɑɹʧi")}
 SAY = {"...": ".", "…": "."}
 man_path = os.path.join(out, "manifest.json")
 man = json.load(open(man_path)) if os.path.exists(man_path) else {}

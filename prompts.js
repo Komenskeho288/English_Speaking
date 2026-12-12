@@ -49,8 +49,8 @@ window.SPEAKING = {
         { type: "question", say: "There are three.", models: ["How many cats are there?", "How many books are there?"] }
       ]},
       { id: "a1-4", title: "What are they doing?", grammar: "Present continuous", prompts: [
-        { type: "finish", ctx: "Tom is in the kitchen with eggs and a pan.", say: "Tom is...", models: ["Tom is cooking eggs.", "Tom is making breakfast."] },
-        { type: "finish", ctx: "Anna is in the pool.", say: "Anna is...", models: ["Anna is swimming."] },
+        { type: "finish", ctx: "Archie is in the kitchen with eggs and a pan.", say: "Archie is...", models: ["Archie is cooking eggs.", "Archie is making breakfast."] },
+        { type: "finish", ctx: "Edie is in the pool.", say: "Edie is...", models: ["Edie is swimming."] },
         { type: "question", say: "I'm reading a comic.", models: ["What are you doing?", "What are you reading?"] },
         { type: "react", ctx: "Your friend calls you and says:", say: "Hi! What are you doing?", models: ["I'm watching TV. And you?", "I'm doing my homework."] },
         { type: "finish", ctx: "It's raining. Look out of the window.", say: "People are...", models: ["People are walking with umbrellas.", "People are running home."] },
