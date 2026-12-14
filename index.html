@@ -69,6 +69,12 @@ form.send input.locked{background:#e9ecf3}
 footer{max-width:1000px;margin:0 auto 30px;padding:0 max(4vw,12px);font-size:14px;color:var(--mut)}
 @media(max-width:700px){.modes{grid-template-columns:1fr}.mode{padding:10px 14px}.mode b{font-size:19px}.two{grid-template-columns:1fr}}
 @media(max-width:600px){.stage{grid-template-columns:1fr;justify-items:center;text-align:center}.stage .row{justify-content:center}.acc{margin-left:0}}
+
+/* Coloured top band (the shared tab bar keeps it in the puzzle colour). Set here too so the page
+   opens with the band already in place, without a jump. */
+@media (min-width:700px){body{background-image:linear-gradient(#FF3D68,#FF3D68);background-size:100% 250px;background-repeat:no-repeat}
+ .top-in>p{padding-bottom:88px}}
+.top h1,.top-in>p{color:#fff}
 </style></head><body>
 <header class="top"><div class="top-in">
 <h1>English Speaking</h1>
