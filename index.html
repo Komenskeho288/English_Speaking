@@ -196,7 +196,8 @@ function react(set) {
     const items = P.map((q, k) => ({ label: `${k + 1}. ${q.ctx ? q.ctx + " " : ""}${q.say}`, r: recs[k] }));
     const n = items.filter(x => x.r).length;
     app.innerHTML = `<a class="btn back" href="#react">← All sets</a><h2>Well done! ${esc(set.title)}</h2><p>You recorded ${n} of ${P.length} answers. Listen to them again, then send them to your teacher if they asked you to.</p>
-    <ul class="recs">${items.map((x, k) => `<li><span>${esc(x.label)}</span>${x.r ? `<button class="btn" data-p="${k}">▶ Play</button>` : '<span class="note">not recorded</span>'}</li>`).join("")}</ul>
+    <ul class="recs">${items.map((x, k) => `<li><span>${esc(x.label)}</span>${x.r ? `<span class="row"><button class="btn" data-p="${k}">▶ Play</button>${dlLink(x.r, dlName(set.title, k + 1))}</span>` : '<span class="note">not recorded</span>'}</li>`).join("")}</ul>
+    <p class="note">No teacher code? Press ⬇ Download to save a recording, then hand it in the way your teacher asks (for example in Google Classroom).</p>
     <button class="btn" id="again">Do the set again</button>${sendForm()}`;
     app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => playUrl(items[b.dataset.p].r.url));
     document.getElementById("again").onclick = () => { i = 0; draw(); };
@@ -223,7 +224,7 @@ function timed(kind, idx) {
   const box = document.getElementById("ringbox"), goB = document.getElementById("go"), skip = document.getElementById("skip"), stopB = document.getElementById("stop");
   const pauseB = document.getElementById("pause"), canPause = S.pause && S.pause.includes(lv); let paused = false;
   const countdown = (sec, col, tick, end) => { let left = sec; clearInterval(timer); box.innerHTML = ring(1, left + "s", col); timer = setInterval(() => { if (paused) return; left--; box.innerHTML = ring(Math.max(0, left) / sec, Math.max(0, left) + "s", col); tick && tick(left); if (left <= 0) { clearInterval(timer); end(); } }, 1000); };
-  const got = r => { last = r; markDone(id); document.getElementById("minebox").innerHTML = `<audio class="mine" controls src="${r.url}"></audio>`; stopB.hidden = true; pauseB.hidden = true; paused = false; box.innerHTML = ring(1, tm.prep + "s", "var(--sun)"); goB.disabled = false; goB.textContent = "Try again"; show("Time! Listen to your talk. Not happy? Try again.", "good");
+  const got = r => { last = r; markDone(id); document.getElementById("minebox").innerHTML = `<audio class="mine" controls src="${r.url}"></audio><div class="row" style="margin-top:8px">${dlLink(r, dlName(title))}<span class="note">Save your talk to hand it in another way, for example in Google Classroom.</span></div>`; stopB.hidden = true; pauseB.hidden = true; paused = false; box.innerHTML = ring(1, tm.prep + "s", "var(--sun)"); goB.disabled = false; goB.textContent = "Try again"; show("Time! Listen to your talk. Not happy? Try again.", "good");
     document.getElementById("sendbox").innerHTML = sendForm(); wireSend(`${kind === "describe" ? "Describe" : "Talk"}: ${title}`, [{ label: title, r }]); };
   const talk = async () => { clearInterval(timer); skip.disabled = true;
     if (!await startRec(got)) { goB.disabled = false; return; }
@@ -233,6 +234,17 @@ function timed(kind, idx) {
   skip.onclick = talk;
   stopB.onclick = () => { clearInterval(timer); paused = false; if (rec && rec.state === "paused") rec.resume(); stopRec(); };
   pauseB.onclick = () => { if (!rec) return; if (!paused) { rec.pause(); paused = true; pauseB.textContent = "▶ Continue"; show("Paused. Think, then press Continue."); } else { rec.resume(); paused = false; pauseB.textContent = "⏸ Pause"; show("Recording... keep talking!"); } };
+}
+
+/* ---------- Download a recording (for students without a teacher code, e.g. testers) ---------- */
+function dlName(title, k) {
+  const base = String(title).replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, " ").trim().slice(0, 60) || "recording";
+  return `${base}${k ? " " + k : ""} (${lv})`;
+}
+function dlLink(r, name) {
+  const t = (/^data:([^;,]+)/.exec(r.data || "") || [])[1] || "audio/webm";
+  const ext = /mp4|m4a|aac/.test(t) ? "m4a" : /ogg/.test(t) ? "ogg" : /wav/.test(t) ? "wav" : "webm";
+  return `<a class="btn" href="${r.url}" download="${esc(name)}.${ext}">⬇ Download</a>`;
 }
 
 /* ---------- Send to my teacher ---------- */
